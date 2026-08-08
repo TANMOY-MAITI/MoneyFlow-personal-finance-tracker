@@ -52,10 +52,6 @@ export const SummaryView: React.FC<SummaryViewProps> = ({
           <h1 className="font-bold text-2xl md:text-3xl text-[#2b2118] dark:text-[#f0eaff]">Daily Pulse</h1>
           <p className="font-mono-data text-xs md:text-sm text-[#8a7460] dark:text-[#cabfe8] mt-0.5">{dateStr}</p>
         </div>
-        <div className="flex items-center gap-2 bg-white dark:bg-[#2b1f47] border border-[#eaddc4] dark:border-[#6b5490]/30 px-3 py-1.5 rounded-lg text-xs font-mono-data text-[#e08e0b] dark:text-[#b9a3f5] shadow-sm">
-          <span className="material-symbols-outlined text-sm">schedule</span>
-          Real-time telemetry active
-        </div>
       </section>
 
       {/* Spend Display Card */}
