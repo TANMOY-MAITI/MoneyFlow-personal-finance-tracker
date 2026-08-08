@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@layer utilities {
+  .font-mono-data {
+    font-family: 'Geist', monospace;
+  }
+  .font-label-caps {
+    font-family: 'Geist', sans-serif;
+    letter-spacing: 0.05em;
+  }
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.icon-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24 !important;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(203, 213, 225, 0.7);
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+  color: #2b2118;
+}
+
+.dark .glass-card {
+  background: rgba(43, 31, 71, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(168, 151, 201, 0.15);
+  box-shadow: none;
+  color: #f0eaff;
+}
+
+html {
+  background-color: #fdf6ec;
+  color: #2b2118;
+}
+
+html.dark {
+  background-color: #170f2b;
+  color: #f0eaff;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #e8d9c0;
+  border-radius: 4px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #6b5490;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b89b72;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #a897c9;
+}
+

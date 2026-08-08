@@ -1,0 +1,6 @@
+{
+  "name": "MoneyFlow - Personal Finance Tracker",
+  "description": "Manual transaction entry, daily spend summary, and personal spending analytics dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
