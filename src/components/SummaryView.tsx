@@ -29,6 +29,51 @@ export const SummaryView: React.FC<SummaryViewProps> = ({
   // Calculate potential savings from flagged items
   const totalPotentialSavings = nonEssentials.reduce((acc, curr) => acc + curr.amount, 0);
 
+  // Real week-over-week spend comparison (rolling 7-day windows, based on actual transaction timestamps)
+  const now = new Date();
+  const startOfThisWeek = new Date(now);
+  startOfThisWeek.setHours(0, 0, 0, 0);
+  startOfThisWeek.setDate(startOfThisWeek.getDate() - 6);
+
+  const startOfLastWeek = new Date(startOfThisWeek);
+  startOfLastWeek.setDate(startOfThisWeek.getDate() - 7);
+
+  const thisWeekSpend = transactions
+    .filter((t) => t.type === 'DEBIT' && new Date(t.timestamp) >= startOfThisWeek)
+    .reduce((acc, t) => acc + t.amount, 0);
+
+  const lastWeekSpend = transactions
+    .filter((t) => {
+      const d = new Date(t.timestamp);
+      return t.type === 'DEBIT' && d >= startOfLastWeek && d < startOfThisWeek;
+    })
+    .reduce((acc, t) => acc + t.amount, 0);
+
+  let weeklyTrendLabel: string;
+  let weeklyTrendSublabel: string;
+  let weeklyTrendIcon: string;
+  let weeklyTrendColorClass: string;
+
+  if (lastWeekSpend === 0 && thisWeekSpend === 0) {
+    weeklyTrendLabel = 'No Data';
+    weeklyTrendSublabel = 'Log entries to see trend';
+    weeklyTrendIcon = 'show_chart';
+    weeklyTrendColorClass = 'text-[#8a7460] dark:text-[#a897c9]';
+  } else if (lastWeekSpend === 0) {
+    weeklyTrendLabel = 'New';
+    weeklyTrendSublabel = 'First week of activity';
+    weeklyTrendIcon = 'fiber_new';
+    weeklyTrendColorClass = 'text-[#e08e0b] dark:text-[#b9a3f5]';
+  } else {
+    const pctChange = ((thisWeekSpend - lastWeekSpend) / lastWeekSpend) * 100;
+    const isDown = pctChange < 0;
+    weeklyTrendLabel = `${isDown ? '-' : '+'}${Math.abs(Math.round(pctChange))}%`;
+    weeklyTrendSublabel = isDown ? 'Less than last week' : 'More than last week';
+    weeklyTrendIcon = isDown ? 'trending_down' : 'trending_up';
+    // Spending less = good (green), spending more = flagged (rose)
+    weeklyTrendColorClass = isDown ? 'text-emerald-600 dark:text-[#4edea3]' : 'text-rose-600 dark:text-[#ffb4ab]';
+  }
+
   // Formatted date string
   const dateStr = new Date().toLocaleDateString('en-US', {
     weekday: 'long',
@@ -194,14 +239,14 @@ export const SummaryView: React.FC<SummaryViewProps> = ({
         {/* Mini Stat Card */}
         <div className="glass-card rounded-xl p-5 flex flex-col justify-between shadow-sm">
           <div>
-            <span className="material-symbols-outlined text-[#a6906f] dark:text-[#a897c9] mb-3 block text-2xl">
-              trending_down
+            <span className={`material-symbols-outlined mb-3 block text-2xl ${weeklyTrendColorClass}`}>
+              {weeklyTrendIcon}
             </span>
             <h3 className="font-body-sm text-xs text-[#8a7460] dark:text-[#cabfe8] mb-1">Weekly Trend</h3>
           </div>
           <div>
-            <div className="font-bold text-xl md:text-2xl text-[#2b2118] dark:text-[#f0eaff] font-mono-data">Optimized</div>
-            <div className="font-mono-data text-[11px] text-emerald-600 dark:text-[#4edea3] mt-1">Based on active entries</div>
+            <div className="font-bold text-xl md:text-2xl text-[#2b2118] dark:text-[#f0eaff] font-mono-data">{weeklyTrendLabel}</div>
+            <div className={`font-mono-data text-[11px] mt-1 ${weeklyTrendColorClass}`}>{weeklyTrendSublabel}</div>
           </div>
         </div>
       </section>
